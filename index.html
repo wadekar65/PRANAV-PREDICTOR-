@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PRANAV PREDICTOR — Ultra Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg-1:#06060a;
+    --bg-2:#0f0f12;
+    --gold:#ffd54d;        /* gold */
+    --rose:#ff6b6b;        /* rose */
+    --blue:#46a0ff;
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.03);
+    --line: rgba(255,255,255,0.08);
+    --neon: 0 0 22px rgba(255,213,0,0.26);
+  }
+  *{box-sizing:border-box}
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:'Orbitron',sans-serif;
+    background:
+      radial-gradient(900px 500px at 10% 10%, rgba(255,213,0,0.05), transparent 60%),
+      radial-gradient(700px 500px at 90% 20%, rgba(70,160,255,0.04), transparent 60%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    color:#fff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    overflow:hidden;
+  }
+
+  /* moving luxe glow */
+  .bg-anim{
+    position:fixed; inset:-20%;
+    background: conic-gradient(from 90deg at 50% 50%, rgba(255,213,0,0.06), rgba(255,107,107,0.04), rgba(70,160,255,0.05), rgba(255,213,0,0.06));
+    animation: rotateBg 28s linear infinite; filter: blur(46px) saturate(120%); z-index:0; pointer-events:none;
+  }
+  @keyframes rotateBg{to{transform:rotate(360deg)}}
+
+  /* floating nav */
+  .fab{
+    position:fixed; right:24px; bottom:24px; z-index:8; display:flex; gap:12px; align-items:center;
+  }
+  .fab .btn{
+    width:54px; height:54px; border-radius:16px;
+    display:grid; place-items:center; border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5), var(--neon);
+    cursor:pointer; transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    backdrop-filter: blur(8px) saturate(140%);
+  }
+  .fab .btn:hover{ transform: translateY(-3px) scale(1.02); filter:saturate(1.2) brightness(1.05) }
+  .fab .btn:active{ transform: translateY(0) scale(0.98) }
+
+  .wrap{ position:relative; z-index:2; height:100vh; display:flex; align-items:center; justify-content:center; padding:26px; }
+  .panel{
+    width:1100px; max-width:96vw; display:grid; grid-template-columns: 1.2fr 0.8fr; gap:22px;
+    transform-style:preserve-3d; perspective:1000px;
+  }
+
+  /* luxe cards */
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:18px; padding:18px; position:relative; overflow:hidden;
+    box-shadow: 0 10px 46px rgba(0,0,0,0.6), var(--neon);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+  .card::before{
+    content:""; position:absolute; inset:0; pointer-events:none; border-radius:18px; padding:2px;
+    background: linear-gradient(90deg, rgba(255,213,0,0.5), rgba(255,107,107,0.35), rgba(70,160,255,0.4));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; opacity:.65; filter: blur(6px) saturate(150%); transform:scale(1.02);
+  }
+
+  .main{ display:flex; flex-direction:column; gap:12px; }
+  .header{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .title{ display:flex; gap:12px; align-items:center; }
+  .logo{
+    width:60px; height:60px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(255,213,0,0.25), rgba(255,213,0,0.08));
+    color:#111; font-weight:900; font-size:22px; letter-spacing:1px;
+    box-shadow: 0 6px 20px rgba(255,213,0,0.1);
+  }
+  h1{ margin:0; font-size:22px; color:var(--gold); text-shadow:0 0 14px
+
+rg
+
+ba(255,
+
+ba(255,213,0
+
+,0.14)}
+  .sub{ font-size:12px; color:#ddd; opacity:.8 }
+
+  .statusRow{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+  .badge{
+    padding:8px 12px; border-radius:12px; font-size:13px; display:inline-flex; gap:8px; align-items:center;
+    background:var(--glass); border:1px solid rgba(255,255,255,0.08);
+  }
+  .badge.connected{ color:#b7ffb7; box-shadow:0 0 10px rgba(0,255,0,0.06) }
+  .badge.offline{ color:#ffb7b7; box-shadow:0 0 10px rgba(255,0,0,0.06) }
+
+  .grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:6px; }
+  .box{
+    padding:14px; border-radius:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.08);
+    min-height:86px; display:flex; flex-direction:column; justify-content:center; gap:8px;
+  }
+
+  .kpi{
+    display:grid; grid-template-columns: repeat(4,1fr); gap:12px;
+  }
+  .kpi .tile{
+    padding:14px; border-radius:14px; text-align:center;
+    background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .kpi .tile h3{ margin:6px 0 2px; font-size:18px }
+  .kpi .tile .num{ font-size:26px; font-weight:900 }
+
+  /* RIGHT prediction column */
+  .side{ display:flex; flex-direction:column; gap:12px; }
+  .predictionCard{
+    display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center;
+    padding:22px; border-radius:16px;
+    background:linear-gradient(180deg, rgba(255,213,0,0.1), rgba(255,213,0,0.04));
+    color:#111; font-weight:800; box-shadow:0 10px 28px rgba(255,213,0,0.08);
+  }
+  #prediction{
+    font-size:48px; letter-spacing:6px; padding:10px 20px; border-radius:12px; min-width:180px; text-align:center;
+    transition:all .35s cubic-bezier(.2,.9,.2,1); transform-origin:center;
+    background:linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.08));
+  }
+
+  .tag{ padding:6px 10px; border-radius:10px; font-weight:900; letter-spacing:1px; display:inline-block }
+  .big{ color:#fff; background:linear-gradient(90deg,#ff6b6b,#ff9a6b); box-shadow:0 12px 36px rgba(255,107,107,0.18) }
+  .small{ color:#fff; background:linear-gradient(90deg,#00c6ff,#0072ff); box-shadow:0 12px 36px rgba(0,114,255,0.18) }
+
+  .scanner{ width:180px; height:8px; background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.1)); border-radius:8px; overflow:hidden; position:relative }
+  .scanner .bar{ position:absolute; left:-60%; top:0; bottom:0; width:60%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform:skewX(-20deg); animation:scan 1.15s ease forwards }
+  @keyframes scan{to{left:120%}}
+
+  .meter{ width:200px; height:8px; background:rgba(0,0,0,0.18); border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,0.06) }
+  .meter>i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--rose)); transition:width .8s cubic-bezier(.2,.9,.2,1) }
+
+  .controls{ display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap }
+  .btn{
+    padding:10px 14px; border-radius:12px; background:linear-gradient(90deg,var(--gold),var(--rose));
+    color:#111; font-weight:900; border:none; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,0.5);
+    transition:transform .12s ease;
+  }
+  .btn.ghost{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.1) }
+  .btn:active{ transform: translateY(1px) scale(0.99) }
+
+  .historyWrap{ margin-top:12px }
+  .historyHead{ display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+  input[type="search"], select{
+    padding:10px 12px; border-radius:10px; background:var(--glass-2); border:1px solid rgba(255,255,255,0.08); color:#fff; outline:none;
+  }
+  .historyList{ margin-top:12px; max-height:360px; overflow:auto; padding-right:6px; display:flex; flex-direction:column; gap:8px }
+  .histItem{
+    display:flex; justify-content:space-between; gap:12px; padding:10px; border-radius:12px;
+    background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.08);
+  }
+
+  .toast{position:fixed; left:50%; top:22%; transform:translateX(-50%); padding:18px 24px; border-radius:16px;
+    font-weight:900; font-size:22px; z-index:9; pointer-events:none; opacity:0; transition:all .6s cubic-bezier(.2,.9,.2,1);
+    text-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(-8px) }
+  .toast.win{ background:linear-gradient(90deg,#8aff9a,#3eff6c); color:#022; box-shadow:0 14px 40px rgba(62,255,108,0.14)}
+  .toast.loss{ background:linear-gradient(90deg,#ff8a8a,#ff6b6b); color:#2a0000; box-shadow:0 14px 40px rgba(255,107,107,0.14)}
+
+  /* fireworks */
+  canvas#fw{ position:fixed; inset:0; pointer-events:none; z-index:5 }
+
+  /* responsive */
+  @media (max-width:1060px){ .panel{ grid-template-columns:1fr } .side{ order:-1 } }
+</style>
+</head>
+<body>
+
+<div class="bg-anim" aria-hidden="true"></div>
+<canvas id="fw"></canvas>
+
+<div class="wrap">
+  <div class="panel">
+
+    <!-- LEFT -->
+    <div class="card main" id="mainCard">
+      <div class="header">
+        <div class="title">
+          <div class="logo">PP</div>
+          <div>
+            <h1>PRANAV PREDICTOR <span style="font-size:11px;color:#ddd;">ELITE</span></h1>
+            <div class="sub">Ultra-Premium AI Prediction Console</div>
+          </div>
+        </div>
+
+        <div class="statusRow">
+          <div class="badge connected" id="apiStatus"><i class="fa fa-wifi"></i> Connected</div>
+          <div class="badge"><i class="fa fa-calendar"></i> <span id="periodShort">--</span></div>
+          <div class="badge"><i class="fa fa-clock"></i> <span id="clockLive">--:--:--</span></div>
+        </div>
+      </div>
+
+      <!-- KPI Tiles -->
+      <div class="kpi">
+        <div class="tile">
+          <div style="font-size:12px;opacity:.85">TOTAL ROUNDS</div>
+          <div class="num" id="kpiRounds">0</div>
+        </div>
+        <div class="tile">
+          <div style="font-size:12px;opacity:.85">WINS</div>
+          <div class="num" id="kpiWins">0</div>
+        </div>
+        <div class="tile">
+          <div style="font-size:12px;opacity:.85">LOSSES</div>
+          <div class="num" id="kpiLosses">0</div>
+        </div>
+        <div class="tile">
+          <div style="font-size:12px;opacity:.85">ACCURACY</div>
+          <div class="num" id="kpiAccuracy">0%</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:13px;color:#ddd">TIMER</div>
+            <div style="font-size:12px;color:#bbb">Auto updates each minute</div>
+          </div>
+          <div style="font-size:30px;font-weight:900" id="timer">00:00</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+            <div class="scanner" id="scannerBar" style="visibility:hidden"><div class="bar"></div></div>
+            <div style="font-size:12px;color:#ccc">AI Scanning</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:13px;color:#ddd">Confidence</div>
+            <div id="confText" style="font-weight:900">--%</div>
+          </div>
+          <div class="meter"><i id="meterFill"></i></div>
+          <div class="controls" style="margin-top:10px">
+            <button class="btn ghost" id="refreshBtn" title="Force refresh (cooldown)">Refresh</button>
+            <button class="btn" id="exportBtn" title="Export history CSV"><i class="fa fa-file-export"></i>&nbsp;Export</button>
+            <button class="btn ghost" id="toggleSound" title="Toggle sound">🔊 Off</button>
+            <button class="btn ghost" id="toggleVoice" title="Toggle voice">🎙️ Off</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:13px;color:#ddd">Mode</div>
+            <div class="badge" id="modeBadge">Simulated</div>
+          </div>html:
+lated</div
+
+>
+          </div
+
+>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div>
+              <div style="font-size:12px;color:#bbb">Next Period</div>
+              <div style="font-weight:900" id="nextAt">--</div>
+            </div>
+            <button class="btn ghost" id="toggleAuto">Auto Predict: On</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="historyWrap">
+        <div class="historyHead">
+          <div style="font-size:13px;color:#ddd"><i class="fa fa-list"></i> History</div>
+          <input id="search" type="search" placeholder="Search period / BIG / SMALL">
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="big">BIG</option>
+            <option value="small">SMALL</option>
+            <option value="win">WIN</option>
+            <option value="loss">LOSS</option>
+          </select>
+          <button class="btn ghost" id="clearBtn">Clear</button>
+          <div style="margin-left:auto; font-size:12px; opacity:.85" id="summary">Wins: 0 • Losses: 0</div>
+        </div>
+        <div class="historyList" id="historyList" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Prediction -->
+    <div class="card side">
+      <div class="predictionCard">
+        <div style="font-size:13px;color:#222;margin-bottom:4px">PREDICTION</div>
+        <div id="prediction" class="tag">--</div>
+        <div id="resultSmall" style="font-size:12px;color:#222;opacity:.8">--</div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+          <div class="scanner" id="miniScanner" style="visibility:hidden"><div class="bar"></div></div>
+          <div style="font-weight:900;color:#222" id="confLabel">--</div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:12px;width:100%;justify-content:center">
+          <button class="btn" id="forcePredict">Force Predict</button>
+          <button class="btn ghost" id="simulateOutcome">Simulate Outcome</button>
+          <button class="btn ghost" id="clearVisual">Clear Visuals</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:13px;color:#ddd">API</div>
+          <div style="font-size:12px;opacity:.85" id="apiLatency">Latency: --ms</div>
+        </div>
+        <div style="margin-top:10px; font-size:12px; opacity:.9">
+          <i class="fa fa-sun"></i> Theme: <span id="themeState">Auto</span>
+          &nbsp;|&nbsp;
+          <i class="fa fa-shield"></i> Tier: Premium
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- floating action buttons -->
+<div class="fab">
+  <button class="btn" id="homeBtn" title="Home"><i class="fa fa-house"></i></button>
+  <button class="btn" id="historyBtn" title="History"><i class="fa fa-clock-rotate-left"></i></button>
+  <button class="btn" id="insightBtn" title="Quick Insight"><i class="fa fa-wand-magic-sparkles"></i></button>
+</div>
+
+<!-- toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+/* -------------------------------
+   Config + State
+   ------------------------------- */
+const state = {
+  lastPeriod: null,
+  history: [],
+  wins:0, losses:0,
+  autoPredict:true,
+  soundOn:false,
+  voiceOn:false,
+  refreshCooldown:0,
+};
+
+const periodShort = document.getElementById('periodShort');
+const timerEl = document.getElementById('timer');
+const predictionEl = document.getElementById('prediction');
+const meterFill = document.getElementById('meterFill');
+const confText = document.getElementById('confText');
+const historyList = document.getElementById('historyList');
+const apiStatus = document.getElementById('apiStatus');
+const toast = document.getElementById('toast');
+const scannerBar = document.getElementById('scannerBar');
+const miniScanner = document.getElementById('miniScanner');
+const nextAt = document.getElementById('nextAt');
+const refreshBtn = document.getElementById('refreshBtn');
+const toggleSound = documhtml:
+ent.getElementById('toggleSound');
+const toggleVoice = document.getElementById('toggleVoice');
+const summary = document.getElementById('summary');
+const clockLive = document.getElementById('clockLive');
+const kpiRounds = document.getElementById('kpiRounds');
+const kpiWins = document.getElementById('kpiWins');
+const kpiLosses = document.getElementById('kpiLosses');
+const kpiAccuracy = document.getElementById('kpiAccuracy');
+const themeState = document.getElementById('themeState');
+
+/* live clock */
+setInterval(()=>{ clockLive.textContent = new Date().toLocaleTimeString(); },1000);
+
+/* theme auto (daylight -> slightly brighter bg) */
+function autoTheme(){
+  const hr = new Date().getHours();
+  if (hr>=8 && hr<=18){
+    document.documentElement.style.setProperty('--bg-1', '#0a0d13');
+    document.documentElement.style.setProperty('--bg-2', '#0e1420');
+    themeState.textContent = 'Auto (Daylight)';
+  } else {
+    document.documentElement.style.setProperty('--bg-1', '#06060a');
+    document.documentElement.style.setProperty('--bg-2', '#0f0f12');
+    themeState.textContent = 'Auto (Night)';
+  }
+}
+autoTheme();
+setInterval(autoTheme, 60000);
+
+/* -------------------------------
+   Period + Timer Loop
+   ------------------------------- */
+function getPeriod(date=new Date()){
+  const dt = date.toISOString().split('T')[0].replace(/-/g,'');
+  const mins = String(date.getMinutes()).padStart(4,'0');
+  const periodNumber = "100001" + mins;
+  return dt + periodNumber;
+}
+
+function startLoop(){
+  tick(); setInterval(tick, 1000);
+}
+startLoop();
+
+function tick(){
+  const now = new Date();
+  const seconds = now.getSeconds();
+  const remainingSeconds = 60 - seconds;
+  timerEl.innerText = 00:${String(remainingSeconds).padStart(2,'0')};
+  periodShort.innerText = getPeriod(now).slice(-8);
+  nextAt.innerText = new Date(now.getTime()+remainingSeconds*1000).toLocaleTimeString();
+
+  if (state.lastPeriod !== getPeriod(now)){
+    state.lastPeriod = getPeriod(now);
+    if (state.autoPredict) doPredictionCycle(state.lastPeriod);
+  }
+
+  if (state.refreshCooldown>0){
+    state.refreshCooldown = Math.max(0, state.refreshCooldown - 1);
+    refreshBtn.innerText = Refresh (${state.refreshCooldown}s);
+    refreshBtn.disabled = true;
+  } else {
+    refreshBtn.innerText = 'Refresh';
+    refreshBtn.disabled = false;
+  }
+}
+
+/* -------------------------------
+   Prediction + Outcome
+   ------------------------------- */
+async function doPredictionCycle(period){
+  showScanner(true);
+  await sleep(900 + Math.random()*600);
+  showScanner(false);
+
+  const {type, confidence} = generatePrediction();
+  revealPrediction(period, type, confidence);
+
+  // voice tip
+  speak(state.voiceOn ? Prediction updated. ${type}. Confidence ${confidence} percent. : '');
+
+  await sleep(900 + Math.random()*800);
+  const actual = generateActual();
+  const win = (type === actual);
+  recordHistory(period, type, confidence, actual, win);
+  showResultToast(win, type, actual);
+  animateKPIs();
+  if (win){ playWinFX(); launchFireworks(); speak(state.voiceOn ? 'You win!' : ''); }
+  else { playLossFX(); speak(state.voiceOn ? 'You lose.' : ''); }
+}
+
+function generatePrediction(){
+  const type = Math.random()>0.5? 'BIG' : 'SMALL';
+  const confidence = Math.floor(60 + Math.random()*38);
+  return {type, confidence};
+}
+function generateActual(){ return Math.random()>0.5? 'BIG':'SMALL'; }
+
+function revealPrediction(period, type, confidence){
+  predictionEl.textContent = type;
+  predictionEl.classList.remove('big','small');
+  predictionEl.classList.add(type==='BIG'?'big':'small');
+  predictionEl.animate(
+    [{transform:'scale(.9)', filter:'brightness(0.9)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],
+    {duration:700, easing:'cubic-bezier(.2,.9,.2,1)'}
+  );
+
+  meterFill.style.width = confidence + '%';
+  confText.textContent = confidence + '%';
+  document.getElementById('confLabel').textContent = confidence + '%';
+
+  const resEl = document.getElementById('resultSmall');
+  resEl.textContent = Predicted: ${type} • Confidence ${confidence}%;
+
+  playClick();
+  document.querySelector('#mainCard
+
+('#mainCard .badge:nth-child(2) span')?.replaceWith(document.createElement('span'));
+  document.getElementById('periodShort').textContent = period.slice(-8);
+}
+
+/* history + KPIs */
+function recordHistory(period, prediction, confidence, actual, win){
+  const entry = {period, prediction, confidence, actual, win, time: new Date().toLocaleString()};
+  state.history.unshift(entry);
+  if (win) state.wins++; else state.losses++;
+  renderHistory();
+  updateSummary();
+}
+
+function renderHistory(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const filter = document.getElementById('filter').value;
+  historyList.innerHTML = '';
+
+  const items = state.history.filter(e=>{
+    if (q && !(e.period.toLowerCase().includes(q)  e.prediction.toLowerCase().includes(q)  String(e.actual).toLowerCase().includes(q))) return false;
+    if (filter==='big') return e.prediction==='BIG';
+    if (filter==='small') return e.prediction==='SMALL';
+    if (filter==='win') return e.win;
+    if (filter==='loss') return !e.win;
+    return true;
+  });
+
+  for (const it of items){
+    const el = document.createElement('div');
+    el.className = 'histItem';
+    el.innerHTML = `
+      <div class="left">
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="font-weight:900">${it.period.slice(-8)}</div>
+          <div style="font-size:12px;color:#bbb">${it.time}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+          <div class="tag ${it.prediction==='BIG'?'big':'small'}">${it.prediction}</div>
+          <div style="font-size:13px;color:#ddd">Conf: ${it.confidence}% • Actual: <strong>${it.actual}</strong></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:center">
+        <div style="font-weight:900; color:${it.win? '#9fffb0':'#ffb2b2'}">${it.win ? 'WIN' : 'LOSS'}</div>
+        <div style="font-size:12px;color:#bbb;margin-top:6px">${it.win ? '✓' : '✕'}</div>
+      </div>`;
+    historyList.appendChild(el);
+  }
+}
+
+function updateSummary(){
+  summary.textContent = Wins: ${state.wins} • Losses: ${state.losses};
+}
+
+function animateKPIs(){
+  const rounds = state.history.length;
+  const wins = state.wins;
+  const losses = state.losses;
+  const acc = rounds ? Math.round((wins/rounds)*100) : 0;
+
+  countTo(kpiRounds, rounds);
+  countTo(kpiWins, wins);
+  countTo(kpiLosses, losses);
+  countTo(kpiAccuracy, acc, '%');
+}
+
+function countTo(el, target, suffix=''){
+  const start = parseInt((el.textContent||'0').replace('%','')) || 0;
+  const diff = target - start;
+  const steps = 18;
+  let i=0;
+  const step = ()=> {
+    i++; const val = Math.round(start + diff*(i/steps));
+    el.textContent = ${val}${suffix};
+    if (i<steps) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* toast */
+function showResultToast(win, pred, actual){
+  toast.className = 'toast ' + (win ? 'win' : 'loss') + ' show';
+  toast.innerHTML = ${win? '🤖 WIN' : '⚠️ LOSS'} — Predicted <strong>${pred}</strong> • Actual <strong>${actual}</strong>;
+  setTimeout(()=>{ toast.classList.remove('show') }, 2600);
+}
+
+/* scanners */
+function showScanner(show=true){
+  const v = show ? 'visible' : 'hidden';
+  scannerBar.style.visibility = v;
+  miniScanner.style.visibility = v;
+  if (show){
+    document.querySelectorAll('.bar').forEach(b=>{ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; });
+  }
+}
+
+/* sound + voice */
+function playClick(){ if(!state.soundOn) return; beep(220, 0.05); }
+function playWinFX(){ if(!state.soundOn) return; beep(880,0.08); setTimeout(()=>beep(1320,0.1),90); }
+function playLossFX(){ if(!state.soundOn) return; beep(180,0.08); setTimeout(()=>beep(120,0.08),90); }
+
+function beep(freq=440, dur=0.1){
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type='sine'; o.frequency.value=freq; g.gain.value=0.03;
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  o.stop(ctx.currentTime + dur + 0.02);
+}
+
+function speak(text){
+  if(!state.voiceOn  !('speechSynthesis' in window)  !text) return;
+  const ut = new SpeechSynthesisUtterance(text);
+  ut.rate = 1; ut.pitch = 1.05;
+  const voice = speechSynthesis.getVoices().find(v=>/en/i.test(v.lang) && /female|Google US English/i.test(v.name)) || null;
+  if (voice) ut.voice = voice;
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
+}
+
+/* helpers */
+function sleep(ms){ return new Promise(res=>setTimeout(res, ms)); }
+
+/* -------------------------------
+   Fireworks
+   ------------------------------- */
+const canvas = document.getElementById('fw');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function fitCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', fitCanvas); fitCanvas();
+
+function launchFireworks(){
+  const cx = canvas.width*(0.35+Math.random()*0.3);
+  const cy = canvas.height*(0.25+Math.random()*0.2);
+  for(let i=0;i<70;i++){
+    particles.push({
+      x:cx, y:cy, vx:(Math.random()-0.5)*7, vy:(Math.random()-0.8)*9,
+      life: 90+Math.random()*40, size: 2+Math.random()*3,
+      color:`hsl(${Math.random()*60+20},90%,60%)`
+    });
+  }
+}
+function renderFW(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.12; p.life--;
+    ctx.globalAlpha = Math.max(0, p.life/120);
+    ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    if(p.life<=0) particles.splice(i,1);
+  }
+  requestAnimationFrame(renderFW);
+}
+renderFW();
+function clearCanvas(){ particles=[]; ctx.clearRect(0,0,canvas.width,canvas.height); }
+
+/* -------------------------------
+   Simulated API status
+   ------------------------------- */
+function pingAPI(){
+  const latency = Math.floor(30 + Math.random()*150);
+  document.getElementById('apiLatency').innerText = Latency: ${latency}ms;
+  if (Math.random()>0.985){
+    apiStatus.className = 'badge offline';
+    apiStatus.innerHTML = '<i class="fa fa-wifi"></i> Offline';
+    setTimeout(()=>{ apiStatus.className = 'badge connected'; apiStatus.innerHTML = '<i class="fa fa-wifi"></i> Connected'; }, 2200);
+  }
+}
+setInterval(pingAPI, 4000); pingAPI();
+
+/* -------------------------------
+   UI Interactions
+   ------------------------------- */
+document.getElementById('forcePredict').addEventListener('click', ()=>{
+  if (state.refreshCooldown>0) return;
+  state.refreshCooldown = 8;
+  const p = getPeriod(new Date());
+  doPredictionCycle(p);
+});
+document.getElementById('simulateOutcome').addEventListener('click', ()=>{
+  if (!state.history.length) return;
+  const latest = state.history[0];
+  const actual = generateActual();
+  const win = latest.prediction===actual;
+  latest.actual=actual; latest.win=win;
+  if (win) { state.wins++; state.losses = Math.max(0,state.losses-0); } // keep counts consistent if you extend
+  showResultToast(win, latest.prediction, actual);
+  if (win){ launchFireworks(); playWinFX(); } else { playLossFX(); }
+  renderHistory(); animateKPIs();
+});
+
+document.getElementById('search').addEventListener('input', renderHistory);
+document.getElementById('filter').addEventListener('change', renderHistory);
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  if (!confirm('Clear all history?')) return;
+  state.history=[]; state.wins=0; state.losses=0; updateSummary(); renderHistory(); animateKPIs(); clearCanvas();
+});
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  if (!state.history.length){ alert('History empty'); return; }
+  const csv = [
+    ['period','time','prediction','confidence','actual','win'],
+    ...state.history.map(r=>[r.period,r.time,r.prediction,r.confidence,r.actual||'NA',r.win])
+  ].map(r=>r.map(v=>`"${(''+v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a =document.createElement('a'); a.href=url; a.download='pranav_predictor_history.csv'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+refreshBtn.addEventListener('click', ()=>{
+  if (state.refreshCooldown>0) return;
+  state.refreshCooldown = 10;
+  doPredictionCycle(getPeriod(new Date()));
+});
+
+toggleSound.addEventListener('click', ()=>{
+  state.soundOn = !state.soundOn;
+  toggleSound.textContent = state.soundOn ? '🔊 On' : '🔊 Off';
+  playClick();
+});
+toggleVoice.addEventListener('click', ()=>{
+  state.voiceOn = !state.voiceOn;
+  toggleVoice.textContent = state.voiceOn ? '🎙️ On' : '🎙️ Off';
+  speak(state.voiceOn ? 'Voice announcements enabled.' : '');
+});
+
+document.getElementById('toggleAuto').addEventListener('click', (e)=>{
+  state.autoPredict = !state.autoPredict;
+  e.target.textContent = Auto Predict: ${state.autoPredict ? 'On' : 'Off'};
+});
+
+document.getElementById('clearVisual').addEventListener('click', ()=>{ clearCanvas(); toast.classList.remove('show'); });
+
+/* FABs */
+document.getElementById('homeBtn').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('historyBtn').addEventListener('click', ()=>{
+  document.getElementById('search').focus();
+});
+document.getElementById('insightBtn').addEventListener('click', ()=>{
+  const rounds = state.history.length;
+  const winRate = rounds? Math.round((state.wins/rounds)*100):0;
+  showTip(`Quick Insight • Rounds: ${rounds} • WinRate: ${winRate}%`);
+});
+
+/* premium tip (mini toast) */
+function showTip(msg){
+  const t = document.createElement('div');
+  t.style.position='fixed'; t.style.bottom='90px'; t.style.right='30px';
+  t.style.padding='12px 14px'; t.style.borderRadius='12px';
+  t.style.background='linear-gradient(90deg, rgba(255,213,0,0.9), rgba(255,107,107,0.9))';
+  t.style.color='#111'; t.style.fontWeight='900'; t.style.boxShadow='0 12px 30px rgba(0,0,0,0.45)';
+  t.style.zIndex='10'; t.style.opacity='0'; t.style.transition='opacity .3s ease, transform .3s ease';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>{ t.style.opacity='1'; t.style.transform='translateY(-6px)' });
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(0)'; setTimeout(()=>t.remove(),300); }, 2200);
+}
+
+/* init */
+function init(){
+  // immediate prediction to look alive
+  doPredictionCycle(getPeriod(new Date()));
+  animateKPIs();
+}
+init();
+</script>
+</body>
+</html>
